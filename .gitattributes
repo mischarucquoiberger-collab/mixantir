@@ -1,0 +1,27 @@
+# Check every text file out with LF on every platform.
+#
+# 44 unit test files read repository source with readFileSync and match it
+# against multi-line regexes (src/scenes/director.test.mjs,
+# src/cockpitMarkup.test.mjs, src/firstRunExperience.test.mjs, ...). Those
+# patterns anchor on \n, so under Git's default core.autocrlf=true on Windows
+# the sources check out with CRLF, every anchored pattern misses, and `npm test`
+# fails 25 checks on an unmodified clone. Normalizing here keeps the working
+# tree byte-identical on macOS, Linux, and Windows.
+* text=auto eol=lf
+
+# Shell launchers must stay LF to run at all.
+*.sh text eol=lf
+
+# Assets Git must never rewrite.
+*.gif binary
+*.png binary
+*.glb binary
+*.wav binary
+*.pbf binary
+
+# Jarvis's snapshot is kept byte for byte: scripts/sync-jarvis.mjs records each
+# file's hash in public/jarvis/SNAPSHOT.json, and a vendored licence text comes
+# with CRLF line ends. Git must store these files as they are, or a fresh
+# clone no longer equals what the snapshot records.
+public/jarvis/** -text
+src/jarvis/snapshot/** -text

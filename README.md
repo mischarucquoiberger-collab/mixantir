@@ -1,0 +1,721 @@
+<div align="center">
+
+# 🌐 Mixantir
+
+### A live 3D globe you can talk to.
+
+_Aircraft, ships, satellites, earthquakes and live public cameras on one globe, running on your own machine._
+
+**[Quick Start](#-quick-start) · [What It Does](#️-what-this-thing-does) · [First Five Minutes](#-the-first-five-minutes) · [Talk to It](#️-talk-to-it) · [Jarvis](#-jarvis) · [What's Live](#️-whats-on-the-globe) · [Keys & Costs](#-api-keys) · [Contributing](CONTRIBUTING.md)**
+
+</div>
+
+---
+
+Mixantir puts the world's public signals on one 3D globe. Click a plane, a ship, a satellite or a public camera and follow it. It runs locally, in your browser or as a Mac app, and it starts without an account or a key. It is built on God's Eye View (MIT licence); see [Credits](#-credits).
+
+- **Jarvis.** An assistant with a voice. He arrives when the app starts, greets you, and settles at the bottom of the screen where a command bar would be. Press his orb to type, hold it to talk. [More about Jarvis](#-jarvis).
+- **Live cameras.** Public cameras stand on the globe where they are in the world. With `LIVE ONLY` on, which is the default, the list holds only cameras whose video is on air now. The details are under [Keys & Costs](#-api-keys).
+- **A Mac app.** `desktop/` builds a small Mac app that opens the same Mixantir in a window of its own. See [desktop/README.md](desktop/README.md).
+- **An opening.** The app opens with its name in light and, when you add a song, music. A short film of your own can play first (`?intro=film`, or Opening Video in the Mac app). The media are not in this repository; without them the opening is silent. [More](#-jarvis).
+
+---
+
+## 🌍 Why This Exists
+
+Mixantir brings public signals into one explorable globe. Track the world live. Talk to it. Break it. Extend it.
+
+Flight transponders, ship beacons, orbital elements, seismographs, and public cameras already tell us a lot about the world. Mixantir puts them in the same place, so you can move between a global picture and an individual aircraft, ship, or street. It runs locally in your browser, with source code you can inspect and extend.
+
+> Half the magic is that it looks like a forbidden cockpit. The other half is that every line of code is inspectable.
+
+Most feeds are live or regularly refreshed. Traffic is simulated along real
+roads using aggregate location data. CCTV camera poses and rocket launch
+trajectories are coarse estimates.
+
+Start with the included data sources, then add your own. Each layer is a separate module.
+
+---
+
+## 🎛️ What This Thing Does
+
+The world is already broadcasting. Mixantir fuses it into a 3D globe for you and your agents.
+
+A plurality of sensor systems is watching the planet right now: satellite imagery, flights, ships, weather, public cameras. Each captures a sliver of what's happening. Mixantir pulls that treasure trove of public data into a single picture.
+
+- **Ask the planet.** Use voice to ask the planet questions in natural language, and it annotates the 3D globe with the answer.
+- **Flights and vessels.** Click on a satellite, plane, ship or public camera and you can track it.
+- **Satellites.** Toggle on different kinds of satellites, everything from GPS to Starlink.
+- **Public cameras.** Some layers, like traffic and camera poses, are estimates, and the app says so.
+- **Cockpit.** Visualize a flight from the third-person perspective and jump into a rendered cockpit view.
+- **Weather.** Clouds, rain radar, lightning density and cyclone tracks with forecast cones. You can scrub the cloud imagery backwards in time.
+- **Recent imagery.** Draw a bounding box around a fire and it retrieves the Sentinel-2 images, draped on the 3D terrain. No key needed.
+- **Transit.** Click a bus in Boston and it starts leaving a trail.
+- **RF and SDR support.** Connect your own SDR and visualize everything you're detecting.
+- **World radio.** Ask for radio near anywhere and the globe starts broadcasting. Drag the tuner across up to 750 stations.
+- **MCP server.** Your agents can query the same picture and add their findings to a shared canvas.
+- **Drawing.** Draw outlines, sketch paths, drop your annotations on the map.
+
+<details>
+<summary><b>Everything else it does</b></summary>
+
+- **🛩️ Cockpit view:** Ride inside a tracked flight — the camera holds the terrain under you all the way down.
+- **📡 Contacts:** A 250 km roster of everything near your target — step through live aircraft and drop into any cockpit.
+- **🎯 Click-to-track anything:** Camera locks on, draws a fading trail, surfaces full metadata — and a tracked fire or vessel hands you off to the nearest live camera in one click.
+- **🖊️ Voice whiteboard:** Speak annotations onto the world — real boundary polygons, marks, and routes.
+- **🛫 3D fleet:** 122 procedural models drawn life size by type — airliners, business jets, helicopters, drones, ships, buses, trams and trains — and every contact within 3 km of the camera swaps from glyph to its 3D model.
+- **🎨 Reskin reality:** GLSL sensor looks over the normal globe — CRT, NVG, FLIR/thermal, Noir.
+- **🟩 Detection overlay:** Screen-space bounding boxes and IDs on everything in view.
+- **🎖️ Military HUD:** Tactical heads-up display with intelligence-style telemetry.
+- **🌐 Global Context:** Stage the full situational picture with one switch — and get your exact view back when you leave.
+- **🎥 Scene director:** Capture cinematic camera tours for clips and demos. The Authoring panel that holds it is switched off in this app; `AUTHORING_ENABLED` in `src/ownerOff.js` brings it back.
+- **🔗 Share Links:** Camera, style, layers, and even one tracked target serialize into a URL — a live target is a handoff, not a bookmark.
+- **🏠 Reset Globe:** One control — or one sentence — back to the full Earth.
+- **🌦️ Weather:** Animate GFS or ECMWF forecast wind, replay observed radar, satellite clouds and lightning on one timeline, and follow NHC/CPHC cyclone tracks. No key needed.
+- **📷 Mapped ALPR cameras:** License-plate-reader camera locations tagged in OpenStreetMap, one city at a time. Locations and tags only; no key needed.
+- **🔭 Satellite passes:** Ask by voice when any loaded satellite next rises over you: rise, peak and set times, and whether you can see it.
+- **🔎 Analyst answers:** Count, filter and rank satellites, datacenters and dams by voice, alongside flights, ships, fires and quakes; answers say when a feed is stale or on a fallback.
+- **🧭 Tilt and North Up:** Switch between straight-down and a 35° oblique, or put north at the top, while a tracked target stays centered.
+- **🔍 Keyless search:** Type decimal coordinates, a two-dimensional WGS84 `geo:` URI (for example, `geo:39.7392,-104.9903`), or a bundled city or landmark to fly there with no geocoder request; other names use Google when configured, then Photon and Nominatim.
+- **📦 Shareable scenes:** Import, preview and share Director scenes as files or bundles, with camera anchors, authored moves and data packs. Its buttons are in the Authoring panel, which is switched off in this app; `AUTHORING_ENABLED` in `src/ownerOff.js` brings it back.
+- **🌊 Nepal flood scene:** Replay the Bhote Koshi flood: flood path, witness sources and before-and-after imagery (bundled data is non-commercial; see [DATA_SOURCES.md](DATA_SOURCES.md)). While the Authoring panel is switched off, ask for it by voice or chat, which needs an AI key.
+
+</details>
+
+---
+
+## ⚡ Quick Start
+
+**Local setup needs no account or API keys.** The app opens with
+Esri satellite imagery and keyless terrain. OSM is the fallback if Esri is
+unreachable. Flights, military traffic, satellites, earthquakes, public
+cameras, radio, and launches are available without keys.
+
+For photorealistic 3D, add a **Cesium ion token** for eligible personal,
+non-commercial use, or a **Google Maps key** for the direct, metered route and
+Google place search. Provider terms and quotas apply. Add keys through the
+app's **Provider Settings**; [Keys & Costs](#-api-keys) explains the options.
+
+### Path 1 — Terminal / coding agent
+
+Use **Node.js 24.x (24.14.0 or later) or 26.x**; 24.22.1 or later (26.12.1 or
+later on 26) includes the October 21, 2026 security fixes, among them
+CVE-2026-111497. The setup doctor warns about Node 25, which is end-of-life.
+
+```bash
+git clone https://github.com/mischarucquoiberger-collab/mixantir.git
+cd mixantir
+npm ci
+npm run doctor
+npm run dev
+```
+
+Open **`http://localhost:4173`**. The first-run panel no longer opens by
+itself; open **`http://localhost:4173/?welcome=1`** to choose a starting
+mission from it.
+
+<details>
+<summary>Startup performance</summary>
+
+A point-in-time M5/Chrome capture measured a median 1.86-second cold start.
+This is a comparison baseline, not a guarantee for your machine or connection.
+See [docs/PERFORMANCE.md](docs/PERFORMANCE.md).
+
+</details>
+
+**macOS shortcut:** `./scripts/dev-fresh.sh` clears the Vite cache and pulls any
+configured keys straight from the Keychain. It starts keyless too.
+
+<details>
+<summary><b>Path 2 — Docker</b></summary>
+
+No Node install needed; the container publishes the same dev server.
+
+```bash
+git clone https://github.com/mischarucquoiberger-collab/mixantir.git
+cd mixantir
+docker compose up
+```
+
+Open **`http://localhost:4173`** as above. Everything the app saves stays in the folder you cloned, so `docker compose down` never loses anything:
+
+- `.env` - your API keys, whether saved from Provider Settings or typed in by hand
+- `.gev-cache/` - downloaded map and satellite data, so later starts are faster
+- `.gev-logs/` - logs
+
+Back up that folder and you've backed up everything; delete `.env` to forget your keys. Source edits still hot-reload. The port is published to `127.0.0.1` only, so the default matches the native one.
+
+The local MCP server and ChatGPT OAuth voice are not available under Docker; use an OpenAI API key for voice.
+
+Publishing it wider is the [Sharing an instance](#-sharing-an-instance) opt-in, and it hands out **Provider Settings** too: the launcher trusts the container gateway as this machine, and a wider publish delivers everyone else from that same address. For an instance you mean to share, put the keys in `.env` by hand instead. [SECURITY.md](SECURITY.md) has the detail.
+
+When you widen the publish, also set `GEV_KEY_SETUP_TRUSTED_PEERS=none` so the launcher trusts no gateway address.
+
+```bash
+GEV_KEY_SETUP_TRUSTED_PEERS=none docker compose up
+```
+
+Compose forwards `GEV_KEY_SETUP_TRUSTED_PEERS` and `GEV_ALLOWED_HOSTS` from your
+shell or the project's `.env`; an exported shell value takes precedence. You can
+also put `GEV_KEY_SETUP_TRUSTED_PEERS=none` in `.env` for a persistent setting.
+Unset or blank trusted peers retain automatic gateway discovery; `none` explicitly
+disables it. The startup log confirms that no additional peers are trusted.
+
+<details>
+<summary>Running on Linux, a NAS, or behind a reverse proxy</summary>
+
+Run it as the user who should own the files it writes. `id` shows the numbers; for yourself on Linux:
+
+```bash
+env UID=$(id -u) GID=$(id -g) docker compose up
+```
+
+On a NAS, clone onto the share you want the data on and use the share owner's ids:
+
+```bash
+cd /volume1/docker
+git clone https://github.com/mischarucquoiberger-collab/mixantir.git
+cd mixantir
+env UID=1026 GID=100 docker compose up -d
+```
+
+Keep the `env`: bash treats `UID` as read-only, so a plain `UID=1026` in front of a command is silently ignored. If the container can't write the checkout, it says so at start. Docker Desktop on macOS and Windows maps ownership for you.
+
+On SELinux hosts (Fedora, RHEL), compose mounts the checkout with `:z` so the container may read it; Docker may relabel the checkout for container access, which can take a moment on a large checkout. Without that, the start fails with `Cannot find module '/app/scripts/docker-start.mjs'`.
+
+Behind a reverse proxy, put your keys in `.env` or pass them as environment variables - Provider Settings and the News layer refuse proxied requests on purpose - and add the hostname you serve it on, for example `GEV_ALLOWED_HOSTS=globe.example.lan` (see [Sharing an instance](#-sharing-an-instance)). The map routes compare the browser's `Origin` with the `Host` the server sees, so the proxy must pass the original `Host` and, when it terminates TLS, `X-Forwarded-Proto`. Caddy does both by default; for nginx add `proxy_set_header Host $http_host;`, `proxy_set_header X-Forwarded-Proto $scheme;` and `proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;`. On an install outside Docker, that forwarding header also rate-limits the proxy's users apart from your own browser. Under the default Docker bridge network every client on the host, your browser included, reaches the container from its gateway address and shares one Overpass bucket.
+
+</details>
+
+<details>
+<summary>IPv6-only networks, rebuilding, and the test suites</summary>
+
+The launcher reads the IPv4 default gateway, so an IPv6-only Docker network
+finds none: it logs `No default gateway; Provider Settings stays loopback-only`
+and the panel refuses every save. Put your keys in `.env` by hand there, or name
+the gateway yourself with `GEV_KEY_SETUP_TRUSTED_PEERS` after reading
+[SECURITY.md](SECURITY.md).
+
+`node_modules` deliberately stays inside the image, so it survives in an
+anonymous volume across restarts: after a `git pull` that changes dependencies,
+recreate it with `docker compose down -v && docker compose up --build`. The
+image also skips Puppeteer's Chromium download, which keeps it small but leaves
+`npm run test:track` to the host — `npm run build` and `npm test` run fine in
+the container.
+
+</details>
+
+</details>
+
+<details>
+<summary><b>Path 3 — GitHub Codespaces (cloud, no local install)</b></summary>
+
+Codespaces requires a GitHub account. Overpass queries, the News layer and OpenAI
+voice token requests return HTTP 403 through its forwarded HTTPS URL, even with API keys
+in `.env` and `GEV_ALLOWED_HOSTS` configured. Use a local setup for these features.
+
+The codespace runs the dev server in a cloud workspace, so Node and the dependencies
+never touch your machine. The globe still renders in your own browser, so it
+needs the same graphics there as any other path. GitHub Free includes 120
+core-hours a month with no card on file — about 60 hours on the default 2-core
+machine. Org and Enterprise plans include no free quota; current terms and
+quotas apply.
+
+1. Fork this repository, then open **your fork** on GitHub.
+2. Click the green **Code** button, the **Codespaces** tab, then **Create codespace on main**.
+3. In the codespace terminal:
+   ```bash
+   nvm install 24 && nvm use 24
+   npm ci
+   npm run doctor
+   GEV_ALLOWED_HOSTS="$CODESPACE_NAME-4173.$GITHUB_CODESPACES_PORT_FORWARDING_DOMAIN" npm run dev
+   ```
+4. Open the **Ports** tab, find `4173`, and click the globe icon to open it in
+   the browser. The port is private by default, so the URL asks for your GitHub
+   login. Keep it private: a public port lets anyone use the app and the keys
+   in your `.env`.
+
+`GEV_ALLOWED_HOSTS` there is required, not optional. The dev server answers only
+the hostnames it trusts, and a forwarded port arrives on
+`$CODESPACE_NAME-4173.$GITHUB_CODESPACES_PORT_FORWARDING_DOMAIN`. Without it the
+page is `Blocked request. This host is not allowed.` Leading-dot wildcards are
+ignored on purpose, so pass that exact name.
+
+⚠️ **A codespace is reachable from the internet.** Treat it as the
+wider-publish case in [Sharing an instance](#-sharing-an-instance). Provider
+Settings is unavailable on the forwarded URL. Never commit your workspace
+`.env`. [SECURITY.md](SECURITY.md) has the threat model.
+
+</details>
+
+### Then power it up — in the app, not in a file
+
+For a local setup, keys are upgrades, not prerequisites. When you want one,
+open **Provider Settings**: type `Provider Settings` in the command list and
+press Enter (with Jarvis on, press his orb or ⌘K first), add `?setup=1` to the
+address (`http://localhost:4173/?setup=1`), or in the Mac app choose
+**Mixantir > Settings…**. It lists every supported key, what it switches on,
+and where to get it. Paste, hit **SAVE KEYS**, and the app restarts itself
+with the new capability on. The **POWER UP** chip that opened this panel from
+the bottom-right corner is switched off in this app; `KEY_CHIP_ENABLED` in
+`src/ownerOff.js` brings it back.
+
+- **Where keys land:** a terminal or Docker clone → the repo-root `.env`; the
+  Pinokio launcher in `pinokio/` → its ignored `pinokio/ENVIRONMENT`. Either
+  file is made owner-only
+  _before_ a secret is written into it. These are local plaintext files,
+  excluded from Git; the app uses your keys to contact the providers.
+- **Keys you already have stay yours:** values from your shell or the macOS
+  Keychain show as _configured externally_ and are read-only to the panel.
+- **What to get first:** the free [Cesium ion](https://cesium.com/ion) token
+  (eligible personal, non-commercial use; current terms and quotas apply) for
+  photorealistic 3D and world terrain; a Google Maps key only for the
+  billing-enabled, metered route + Google place search; OpenAI when you want to
+  talk to the world. Full map, costs included, in [Keys & Costs](#-api-keys).
+
+The server binds to **localhost** (Docker publishes its port to `127.0.0.1`
+only), and Provider Settings answers
+requests only from your machine. Browser-side keys (Google Maps, Cesium ion)
+must be restricted at their providers — [SECURITY.md](SECURITY.md) shows how,
+and it carries the LAN-sharing rules alongside [Keys & Costs](#-api-keys).
+
+---
+
+## 🕐 The First Five Minutes
+
+Open the first-run panel with `?welcome=1` to choose a mission, or try these in order. Your starting basemap depends on the keys you've added.
+
+1. **Light up the sky.** Turn on **Flights** under DATA LAYERS — thousands of live aircraft, gliding on real telemetry, detection mesh already reading the scene. Click one: the camera locks on, a trail draws behind it, and its live telemetry card comes up.
+2. **Take the controls.** Hit **COCKPIT** on your tracked plane and ride it down, switching sensors mid-flight: NVG into Ironbow FLIR.
+
+3. **Drop into a busy airport.** Search one and descend to the taxiways with **3D** aircraft on — grounded contacts, taxi trails, the whole apron working in real time.
+
+4. **Look through a public camera.** Turn on **Cameras** over Austin, London, Finland, or California and Delaware (live video). The feeds aren't webcam embeds — they project _into_ the 3D city. Cycle coverage to **VIEWSHED** and every camera draws its estimated coverage volume — where it reaches, and where it goes blind.
+
+5. **Track something in orbit.** Turn on **Satellites** and click the ISS — you ride along at orbital distance, orbit ring and all.
+
+6. **Switch the optics.** Tap `1`–`6` — CRT, NVG, FLIR — and the whole live planet re-renders through a different sensor.
+
+7. **Talk to it** _(needs an OpenAI key)_: _"Take me to LAX and select the nearest airborne aircraft."_
+8. **Come home.** Hit **Reset Globe** — or just say _"zoom out to a globe view."_
+
+**Keyboard:** `1`–`6` visual styles · `H` HUD · `D` detection · `C` CCTV · `` ` `` frame rate · `Esc` out. Trackpad pinch zooms the globe.
+
+---
+
+## 🎙️ Talk to It
+
+<details>
+<summary><b>Providers, chat, ChatGPT OAuth and the voice check</b></summary>
+
+The standalone app offers **OpenAI** and **Gemini** under **AI Provider** in Settings, one choice shared by voice and chat. OpenAI is the initial default; your choice is saved in this browser. To use Gemini, add `GEMINI_API_KEY` in Provider Settings or your local `.env` file, then select Gemini. `GEMINI_LIVE_MODEL` defaults to `gemini-3.8-live`. The permanent key stays on the local server, which issues a constrained, single-use session credential.
+
+Changing provider ends the current conversation. If voice is on, the new provider starts with the same open-mic or push-to-talk mode; a held Space key is not carried over. Gemini uses the same map actions and captions, but has no OpenAI cost meter or MINI tier. When Gemini reports that its session has expired, start voice again for a new conversation. The AI Provider setting does not change the OpenAI-backed AI HUD summary.
+
+Next to the mic, **CHAT** opens a typed chat with silent replies (with Jarvis off; with Jarvis on the bar is not mounted, **History** opens this panel and his answers are spoken). It uses the selected provider and the same map actions, and never asks for the microphone. OpenAI chat needs an API key (`OPENAI_CHAT_MODEL`), so it is off while `GEV_PREFER_CODEX_OAUTH` pins OpenAI to ChatGPT OAuth; Gemini chat uses a separate text model (`GEMINI_CHAT_MODEL`). Chat and voice panels share the left panels' glass surface and sit above the dock or dock to the right.
+
+> Voice can use an **OpenAI API key** or, on the same machine, an opt-in signed-in **ChatGPT/Codex OAuth** session. The API-key path remains the default. Selecting ChatGPT OAuth in Provider Settings reuses an existing local sign-in or starts the Codex browser sign-in flow and selects OAuth when it completes. The OpenAI key still drives the **AI HUD summary**: a terse, five-word intelligence-style readout of the current view that regenerates as you move.
+
+The OAuth option is experimental. OpenAI documents ChatGPT plan usage for the [Responses API](https://developers.openai.com/siwc/token-sharing-open-source/models-and-inference); a supported third-party Realtime contract for reusing Codex tokens has not been confirmed. A successful token mint does not establish billing or support terms.
+
+Mixantir reads Codex's file credentials but does not write or refresh them. It checks token shape and expiry, and reports expired sign-in as requiring re-authentication. The login button runs `codex login`, permits one pending attempt, and reports exit failures or a two-minute timeout. `CODEX_HOME` must match the directory that Codex uses. If `CODEX_AUTH_JSON` points elsewhere, sign in separately or fix that mismatch before using the button. Codex credential storage must use `auth.json`; Keychain-only and in-memory storage are not readable by Mixantir. On Windows, the login button may not be able to start an npm-installed Codex; run `codex login` yourself, then select OAuth. See [Codex credential storage](https://learn.chatgpt.com/docs/auth#credential-storage).
+
+For a live voice check, run `node scripts/qa-voice-auth.mjs http://127.0.0.1:4189 oauth microphone.wav` against your local dev server. Use a WAV with three seconds of leading silence followed by a short spoken reply request. Replace `oauth` with `api-key` to check the API-key path. The check verifies audio input, a completed spoken reply, usage, resource cleanup, and reconnect. It saves screenshots and credential-free results under `.gev-logs/voice-auth/`.
+
+</details>
+
+Click **MIC**, grant the microphone, and just talk (with Jarvis off; with Jarvis on, hold the orb or the space bar to talk to him, and the live conversation is the `>` command **Live conversation**, in OpenAI's voice). This is more than a voice-controlled remote:
+
+- **🧠 It knows what it's looking at.** The agent pulls live scene context before answering — including coordinates, street names, active layers, and view scale. Ask _"what city is this?"_ mid-flight and it knows.
+- **🎯 Entity Q&A.** Click any plane, ship, or datacenter and ask _"what's this?"_ It answers using the object's live telemetry.
+- **👁️ Visual grounding.** At street level, it reads a viewport screenshot to identify legible signage and building names, and is instructed never to hallucinate labels.
+- **🎬 Cinematic framing.** _"Show me the planes overhead"_ pulls the camera back, angles it, and frames the live traffic like a director.
+- **🔒 Honest and secure.** The agent only confirms actions that succeeded. Your `OPENAI_API_KEY` never touches the browser; the client only gets a short-lived session token. If you choose **USE CHATGPT OAUTH** in Provider Settings, the local server uses that sign-in only to mint the same kind of short-lived Realtime credential, and refuses the OAuth path for non-loopback clients.
+
+Thirty-five tools (thirty-four unless an Overpass server is set), four jobs — the commands below come straight from the product's voice test suite and tool playbook:
+
+**🎥 Direct it** — drone-operator camera verbs:
+
+“Rotate the globe” spins Earth to the right continuously; ask for left, a speed,
+or stop. If it refuses, follow its reset-and-rotate or further-zoom guidance;
+camera input stops rotation.
+
+> 🗣️ _"Take me to Tokyo."_ · _"Orbit around this area slowly."_ · _"Draw the walking route from the Capitol to Zilker Park."_ → _"Fly the route we just drew."_ · _"Zoom out to a globe view."_
+
+**🖊️ Annotate it** — a whiteboard over the real world:
+
+> 🗣️ _"Outline the state of Texas."_ · _"Annotate the Texas State Capitol and its grounds"_ — it draws the **actual enclosing boundary**, not a circle. · _"How far is the Eiffel Tower from the Louvre?"_ — a connector arrow appears and it speaks the distance. Everything persists until you say _"clear the map."_
+
+**✍️ Or draw it yourself** — UTILITIES ▸ **Draw**: pick Area, Line or Pin and a colour, click the vertices on the real world, double-click to finish, then name, recolour, hide or fly to each shape from its row. Same whiteboard, same persistence, no microphone needed.
+
+**🔎 Interrogate it** — analyst queries against the live layers:
+
+> 🗣️ _"How many flights are over Texas right now?"_ · _"Which ships are headed to Oakland?"_ · _"What is the biggest fire near Los Angeles?"_ · _"Is anything flying above forty thousand feet?"_ · _"When does the ISS pass over next?"_ · _"How many datacenters are in view?"_
+
+**🎛️ Operate it** — the whole console, hands-free:
+
+> 🗣️ _"Switch to night vision and turn on the flights layer."_ · _"Turn on the camera viewsheds."_ · _"Play a news radio station near Austin."_ · _"Track that plane."_ → _"Enter Cockpit."_
+
+**And the rapid-fire tier** — one sentence each:
+
+> 🗣️ _"Show me global infrastructure."_ (stages the layers and pulls back to the globe) · _"Play Orbital Watch."_ (a full cinematic scene) · _"Set detection density to fifty percent."_ · _"Next contact — helicopters only."_ (mid-cockpit) · _"Show me space missions."_ · _"Switch to OSM."_ · _"Sharpen the image a touch."_ · _"Switch to the tactical layout."_ · _"What's turned on right now?"_
+
+---
+
+**💬 Or ask from Claude and Codex.** Mixantir is also an MCP server: ask Claude Desktop, Codex or ChatGPT desktop to show a place, and the live globe opens right in the conversation. Setup takes a minute — see [docs/MCP_SETUP.md](docs/MCP_SETUP.md).
+
+## 🔮 Jarvis
+
+At every start, three seconds after the app appears, the music, when you have added it, sinks to a quiet bed and Jarvis arrives: his orb plays its entrance in front of the dimmed app and says _"Hi, I'm Jarvis, your personal assistant. You can ask me anything."_ while the words appear under it. Then the orb shrinks into the place of the bottom command bar and stays there, small. A press or a key during the entrance ends it at once.
+
+The opening's film, its song and the background music are not in this repository (the song is a commercial recording; the film is large). Without them the app opens at the logo, silently, and plays no music. To have them, put your own files in `public/intro/media/` under the names [docs/INTRO.md](docs/INTRO.md) gives: `intro.mp4`, `loading.mp3` and `ambient.m4a`.
+
+**The orb is the bar now.** While Jarvis is on in a window wider than 720 px, the old command bar (the search field with its ⌘K chip, the microphone and the chat button) is gone from the screen; at 720 px or less the old bar stays. A press on the orb, **⌘K** or **/** raises the orb and shows his conversation over a dimmed globe: type at *Ask Jarvis anything*, and the places, layers and `>` commands you know appear as centred lines above it (Enter runs the chosen one); anything else is a question, answered with the same chat model and map tools as before, in his voice, the words appearing as he says them. Hold the space bar or the orb to talk. **History** under the line opens the chat panel (the record, and attachments); **Voice on / off** is his voice's switch. Escape, ⌘K, a second press or six quiet seconds fold it. To get the old bar back, switch Jarvis off: `JARVIS_ENABLED = false` in `src/jarvis/enabled.js`, or `JARVIS_ENABLED=0` in `.env`; the bar returns whole.
+
+- **Two switches.** `JARVIS_ENABLED` in `src/jarvis/enabled.js` for the page (false: the app is exactly as it was before Jarvis), and `JARVIS_ENABLED=0` in `.env` for the server (no voice; the page turns Jarvis off too).
+- **His voice** is made on the local server; the page never sees a key. `ELEVENLABS_API_KEY` is tried first, then OpenAI speech with `OPENAI_API_KEY`. With neither, nothing is spoken and his words are shown. A restricted ElevenLabs key needs the **Text to Speech** right, and **Voices** (read) so a voice from your own account can be picked when the default voices are not in it; `/api/jarvis/status` says plainly which right is missing.
+- **JARVIS VOICE**, the fourth switch in the sound button, turns his voice off and keeps his words.
+- **A daily ceiling.** `JARVIS_VOICE_DAILY_CHARS` (default 20000) caps the characters sent to a voice vendor per local day; `0` means saved clips only.
+- **Made once.** The greeting is made once and replayed from `.gev-cache/jarvis/voice/` at every later start, without the network.
+- **The orb** is a snapshot of the separate JARVIS project in `public/jarvis/`, and his talk modules are a second snapshot in `src/jarvis/snapshot/`; the listening route (`server/providers/jarvis/listen.js`) is his file, taken as it is. Refresh both snapshots with `node scripts/sync-jarvis.mjs`; `--check` compares both folders and says whether the project has moved on since: it exits 0 when all matches, 3 when only his folder moved on ("behind his folder: N files", allowed), 1 when the app's own copy was touched, and 4 when there is no JARVIS folder at all and the app's own copy is as `public/jarvis/SNAPSHOT.json` records it. The JARVIS project is not part of this repository, so refreshing the snapshots needs a copy of it at `JARVIS/public` (or its folder named as the script's argument).
+
+## 🛰️ What's on the Globe
+
+Twenty-three layers and map sources. **Twenty-one have a keyless path.** Some offer additional capabilities with a provider key. (🟢 no key · 🟡 free key · 🔴 metered.)
+
+<details>
+<summary><b>All twenty-three layers and map sources, with sources and keys</b></summary>
+
+| Layer                                   | What you get                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    | Source                                                      | Auth                                                                                                |
+| --------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------- | --------------------------------------------------------------------------------------------------- |
+| 🗺️ **Map Stack**                        | Esri satellite imagery, Google Photorealistic 3D, OSM, plus additional ion-hosted stacks                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        | Esri / Google / Ion / OSM                                   | 🟢 Esri satellite + OSM · 🟡 ion-hosted Google 3D + world terrain · 🔴 direct Google + place search |
+| ✈️ **Live Flights**                     | 11,000+ live aircraft + route history                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           | OpenSky + adsb.lol                                          | 🟢 (🟡 optional for more polling credits)                                                           |
+| 🎖️ **Military Flights**                 | ADS-B military traffic in amber, emergency broadcasts in red                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    | adsb.lol                                                    | 🟢                                                                                                  |
+| 📡 **GNSS Integrity**                   | Regional navigation accuracy scores; anomalies do not confirm interference                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      | adsb.lol, GPSJAM aggregation                                | 🟢                                                                                                  |
+| 🔥 **Fire Perimeters**                  | Incident boundaries and reported containment                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    | WFIGS / NIFC                                                | 🟢                                                                                                  |
+| 🚢 **Live Vessels**                     | Thousands of ships worldwide                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    | AISStream                                                   | 🟡                                                                                                  |
+| 🛰️ **Satellites**                       | About 1,300 objects in six classes (Stations, Imaging, Telecom, Starlink, Probes, Debris) with a toggle and a live count each; Starlink loads its whole shell                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                   | CelesTrak                                                   | 🟢                                                                                                  |
+| 🌍 **Earthquakes**                      | Global seismic activity, last 24h                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               | USGS                                                        | 🟢                                                                                                  |
+| 📰 **News**                             | The last 24 hours of news in the right-rail **NEWS** panel, narrowed to 12, 6, 3 or 1 hours, with picture cards and clips. **Conflicts**: physical violence worldwide from GDELT's event files, one report per story at GDELT's place for it, plus Liveuamap's mapped items with a key. **Local**: the news of the country at the view centre, its outline and name on the globe; a disputed area of the bundled list, or a territory without a country code, is named as itself. Places and categories are machine-coded and can be wrong                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      | GDELT · Liveuamap · World News API, or your own news server | 🟢 Conflicts · 🟡 Local (World News API) · 🔴 Liveuamap items                                       |
+| ◍ **Air quality**                       | Live AQHI on the published 1–10+ health-risk scale, with a Weather-panel card showing the band legend and the highest readings in view. **Canada only** — ECCC is the first registered provider                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 | ECCC MSC GeoMet                                             | 🟢                                                                                                  |
+| 🚗 **Traffic**                          | Simulated vehicles on OSM roads. With TomTom, live flow speeds drive the simulation and congestion colors below ~8 km; individual vehicle positions are not live observations                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                   | TomTom + OSM                                                | 🟢 simulation · 🟡 live flow speeds                                                                 |
+| 📹 **CCTV Mesh**                        | up to 7,350 camera locations (4,000 shared round-robin slots, plus room for 1,120 Québec and 2,230 World image cameras) projected _into_ the 3D space — Austin · Texas (TxDOT) · California (Caltrans) · London (TfL) · Ontario (511, free developer key) · Ottawa (City of Ottawa, free access certificate) · Finland (Fintraffic) · British Columbia (DriveBC) · Estonia (Tallinn, Tarktee) · Delaware (DelDOT live video) · New South Wales (Live Traffic NSW) · Calgary · Norway (Statens vegvesen) · Toronto · King County (WA) · Washington (WSDOT) · Catalonia (Servei Català de Trànsit) · Iceland (Vegagerðin) · Hong Kong (Transport Department) · Taiwan (Freeway Bureau, MOTC) · Québec (MTQ locations with Québec 511 links, Montréal locations, regional webcams) · Oregon (TripCheck) · Japan (MLIT river cameras) · Italy (A22 Brennero motorway), plus opt-in New York City (NYC DOT TMC, needs your own NYC DOT agreement), opt-in Lithuania (Via Lietuva / Eismoinfo, photo licence unconfirmed), opt-in Québec 511 in-browser video (embedding terms unconfirmed), opt-in Florida (FL511, individual personal use only; other use needs FDOT's written consent) and opt-in Houston (TranStar, enable only with TxDOT's written permission per TranStar's Content Usage terms). Positions are published or attributed; poses are estimated priors **you calibrate by dragging a gizmo on the camera itself** | City APIs                                                   | 🟢                                                                                                  |
+| 📷 **Mapped ALPR Cameras**              | License-plate-reader camera locations tagged by OpenStreetMap contributors, loaded one city-sized view at a time, with **SHOW NEAREST**. Locations and tags only: no plate data, no video                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       | OpenStreetMap (incl. DeFlock mapping)                       | 🟢                                                                                                  |
+| 📷 **Street Level**                     | Street-level photos behind one panel, one chip per provider: coverage on the streets, image cones, an embedded viewer with full-screen **EXPAND**. Mapillary, Google Street View, KartaView and Panoramax                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       | Mapillary · Google · KartaView · Panoramax                  | 🟢 KartaView, Panoramax · 🟡 Mapillary token · 🔴 Google Maps key                                   |
+| 📻 **Radio**                            | Geolocated world radio with an **analog tuner** — drag the needle across up to 750 stations and the globe flies to each broadcaster                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                             | Radio Browser / broadcasters                                | 🟢                                                                                                  |
+| 🚌 **Transit**                          | Live buses, trams, metros, trains and ferries with delayed playback between reports, selected-vehicle trails, and mode-coloured DETECT labels — Boston, Austin, Minneapolis, Helsinki, the Netherlands, Norway, South East Queensland, Cairns, Rio de Janeiro (buses and BRT), Szczecin, Lisbon (Carris Metropolitana and the city’s Carris), Prague, Warsaw, Kraków, Poznań, Gdańsk, Rzeszów, Vilnius, Bucharest, Cluj-Napoca, Iași, Rome, Turin, Venice (buses and waterbuses), Bordeaux, Montpellier, Rouen, Toulon, Le Havre, Tours, Málaga, Sendai, Johor Bahru, Kota Bharu, Adelaide, Atlanta, Denver, Edmonton, Halifax, Victoria, and nine in Ontario: Toronto (surface vehicles; the subway publishes no positions), Mississauga, Hamilton, Durham Region, York Region, Guelph, Burlington, Barrie and Kingston                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        | Operator GTFS-Realtime feeds                                | 🟢                                                                                                  |
+| 🚆 **Rail**                             | Live trains across the US, Canada, Australia, Ireland, Finland, Spain, Norway, Malaysia, Japan and France, from 30 keyless operator feeds: live GPS positions from 29 of them and Irish Rail’s station reports, 28 live out of the box, and Renfe long and medium distance and KTMB once their pack is built. No train is placed from a timetable. Opt-in packs (`node scripts/build-rail-paths.mjs --feed <id>` or `--all`) add the operator’s own route lines, stop names, next stops and trip-update delays. Coloured by service category (urban, local, regional, national, international) with a filter chip and legend for each; trains are drawn once when several feeds carry them, and open a card per train. Buses in mixed feeds are dropped by the server                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           | Operator GTFS-Realtime feeds (static GTFS for opt-in packs) | 🟢                                                                                                  |
+| 🚲 **Bikeshare**                        | Live station availability                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       | GBFS                                                        | 🟢                                                                                                  |
+| 🧭 **Directions**                       | Click A and B on the globe for a street-following drive, walk or cycle route draped on the terrain with turn-by-turn steps — then FLY the camera along it. No key, no geocoder, no mic                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          | OSRM on FOSSGIS servers (OpenStreetMap)                     | 🟢                                                                                                  |
+| ⌖ **OSM Places**                        | Voice place search ("hospitals in Kathmandu") from OpenStreetMap, drawn as numbered points that follow-up questions can filter. Needs your own Overpass server (`OVERPASS_UPSTREAMS`); off otherwise                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            |
+| 🔥 **Active Fires**                     | Live NASA FIRMS detections, trailing 24h                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        | NASA FIRMS                                                  | 🟡                                                                                                  |
+| 🚀 **Space Missions**                   | Rolling 30-day launches with payload, stage, and recovery detail                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                | Launch Library 2                                            | 🟢 (🔴 optional paid token raises the allowance)                                                    |
+| 🎖️ **Mapped Installations**             | Viewport-bounded military-site context from community mapping — incomplete by nature, and labeled that way                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      | OpenStreetMap                                               | 🟢                                                                                                  |
+| 🚫 **Prohibited & Restricted Airspace** | FAA prohibited (P) and restricted (R) special-use airspace as ground polygons, with name, altitude range and times of use on select. Not the UAS Facility Map or UAS flight restrictions; informational only, not for flight planning                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           | FAA SUA                                                     | 🟢                                                                                                  |
+| 🦉 **Wildlife Sightings**               | Wildlife observed within 48 h (whales 7 d): density glow, taxon badges and anchored photo cards with creator/licence credit. Salish Sea marine mammals via Acartia; sensitive locations shown as 0.2° cells. Not a census                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       | iNaturalist, Acartia                                        | 🟢                                                                                                  |
+| 🌬️ **Wind**                             | Animated 10 m forecast wind with an optional speed, temperature or pressure color field and a reading at map center                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                             | NOAA GFS / ECMWF IFS                                        | 🟢                                                                                                  |
+| 🌦️ **Observed Weather**                 | Rain radar (contiguous US), Satellite clouds (GOES regional or global infrared, Clouds only or Full image) and Lightning density (Americas and Pacific) on one history timeline                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 | NOAA nowCOAST                                               | 🟢                                                                                                  |
+| 🌀 **Cyclones**                         | Advisory positions, forecast tracks and uncertainty cones for the Atlantic and eastern/central North Pacific                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    | NOAA NHC / CPHC                                             | 🟢                                                                                                  |
+
+</details>
+
+**Weather, keyless.** **Wind** animates 10 m forecast flow from NOAA GFS or ECMWF IFS, with an optional color field and a reading at map center. **Rain radar**, **Satellite clouds** and **Lightning density** are observations on one history timeline in the **WEATHER** panel (step back, **Play**, **Latest**); **Cyclone advisories** draw NHC and CPHC positions, forecast tracks and cones. On Google 3D Tiles the observed layers float above the city as translucent shells, sharpened around your view.
+
+In the app, **Data Layers** groups them as Movement, Cameras, Infrastructure, Events, Weather and Audio; Directions and OSM Places sit in the separate **Utilities** panel with Draw and Import.
+
+**The basemap ladder — what each tier buys you:**
+
+| You have                   | The globe you get                                                                                                                                                            |
+| -------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 🟢 Nothing                 | Esri World Imagery satellite basemap + keyless terrain, in 2D. OSM takes over automatically if Esri is unreachable; if terrain is unavailable the globe continues without it |
+| 🟡 A free Cesium ion token | **Google Photorealistic 3D cities** and world terrain — eligible personal, non-commercial use; current ion terms and quotas apply                                            |
+| 🔴 A Google Maps key       | The same 3D direct from Google, plus Google place search — the billing-enabled, metered route                                                                                |
+
+**Also on the globe:** neighborhood overlays · an optional cockpit WX cloud effect. **Bundled static infrastructure:** Datacenters (4,352), Dams (704), and Submarine Cables (712).
+
+**Missing a layer you want?** Open an issue — or add it and send the PR.
+
+---
+
+## 📷 Street Level
+
+<details>
+<summary><b>Street Level setup and use</b></summary>
+
+> Street-level photos from any provider in one panel. This build ships **Mapillary** (a free client token), **Google Street View** (your Google Maps key), **KartaView** and **Panoramax** (no key).
+
+**Setup.** At [mapillary.com/dashboard/developers](https://www.mapillary.com/dashboard/developers), register an application with **Read** access and copy its **Client Token** (`MLY|…`). Paste it into **Provider Settings → Mapillary**, or set `MAPILLARY_CLIENT_TOKEN` in `.env` and restart. Without it Street Level starts on **KartaView** instead, and the Mapillary chip says which key to add. **Google Street View** uses `GOOGLE_MAPS_API_KEY` with the **Maps JavaScript API** enabled for it in Google Cloud; its chip starts off, since every panorama is billed to the key. **KartaView** and **Panoramax** need nothing: their public APIs are keyless.
+
+**Use.** Turn on **Street Level** under DATA LAYERS → Cameras, or with the pill in the STREET LEVEL panel header. Each provider has a chip in its own colour (Mapillary green), and one is lit at a time: lighting one switches the others off. Mapillary, which is free, is lit by default when its token is set; otherwise KartaView is. Zoom in to street level (below 60 km) for the coverage lines; from orbit the panel says to zoom in. The **IMAGERY** (ALL / 360° / FLAT) and **SINCE** filters apply to Mapillary, KartaView and Panoramax; Street View panoramas are all 360°, so with Street View lit the filters are hidden. Click a coverage line for its image cones and a cone to open the photo. Light **KARTAVIEW** (purple) and zoom in below about 6 km: its lines are the streets KartaView has photos of, and a click on one opens the photo nearest the click, flat or 360° (drag to look around), with cones along its drive; **‹ ›** or ← → step through the drive (Shift+← →, ↑ ↓ and + − look around a 360° photo; pinch zooms on a phone). Photos KartaView has archived are skipped, and where all are archived the panel says so. For KartaView, **SINCE** goes by upload date, as KartaView's own map does (it can filter by nothing else), and the panel notes it beside the SINCE value (ANY DATE (by upload date)); KartaView filters its lines on its own server, and a filtered area KartaView has not drawn before can take several seconds. Light **PANORAMAX** (orange) for the open, federated commons (strongest in France and Belgium): below about 60 km its lines are sequences. A click on a line opens that sequence's picture nearest the click without moving the camera, flat or 360°, with cones along the sequence around it; **‹ ›** or ← → step through it, and both filters apply. Its caption names the picture's authors (or the instance holding it) and licence (mostly CC BY-SA 4.0; pictures on the IGN instance are Licence Ouverte 2.0). On the **Google 3D** map (Google's terms keep Street View off other maps, where it does not appear), light **GOOGLE STREET VIEW** and click a street from below 3 km, or press **OPEN STREET VIEW** for the view centre, to open Google's panorama there; step along its arrows. Above the photo: **EXPAND** (full screen; Esc leaves) and **FIT / FILL** (Mapillary, and flat KartaView and Panoramax photos). The caption links to the image on the provider's site, and the globe credits each provider that is on ("© Mapillary contributors, CC BY-SA 4.0", "Street View imagery © Google", "© KartaView contributors, CC BY-SA 4.0", "© Panoramax contributors, licence per picture"). KartaView's own photo pages fail for signed-out visitors, so its link opens the full-size photo.
+
+Share links carry the provider switches and filters (`0.m.0` Mapillary off, `0.m.0_0.r.google-1` Street View on, `0.m.0_0.r.google-0*kartaview-1*panoramax-0` KartaView on and `0.m.0_0.r.google-0*kartaview-0*panoramax-1` Panoramax on, as the app writes them (`0.m.0_0.r.kartaview-1` and `0.m.0_0.r.panoramax-1` work too; a link that leaves out `m` keeps Mapillary, the default, lit), `0.p.p` panoramas only, `0.s.365` the last year). To add a provider, implement the contract in `src/layers/streetLevel/registry.js` and register it in `src/app/layers/streetLevel.js`.
+
+</details>
+
+---
+
+## 🔧 Under the Hood
+
+How the globe handles live data:
+
+- **World-stable icons.** Aircraft and ships point along their _true real-world heading_ at every camera angle — tracked or not, looking straight down or across the horizon — via per-frame screen-space course projection. No spinning, no viewport-locking.
+- **Smooth motion from choppy data.** Live feeds arrive every 15–30s, often minutes late; the globe renders as far behind real time as the feed is late (at least one interval) and draws each aircraft along a smooth curve between its known fixes. Dead reckoning fills the gaps.
+- **Honest satellites.** SGP4 propagation with orbit rings that stay locked to their satellites via GMST realignment — no drift, no per-second flicker.
+- **Sits on the real ground.** Entity heights are aligned to work with Google 3D tiles, so aircraft park on aprons and cameras stand on street corners instead of floating.
+- **Caching and request budgets.** An OpenSky credit governor, a TomTom daily tile budget, and disk-cached TLEs reduce repeated requests. These controls do not replace provider quotas or billing controls.
+- **Server-side credentials.** Every API that touches a private key (OpenAI, AISStream, OpenSky OAuth, camera frames) is brokered through a hardened server-side proxy with SSRF protection, response caps, and sanitized errors. The only keys the browser sees are Google Maps and Cesium ion (restrict both at the provider).
+- **A small stack.** **Vue 3** and **Pinia** for the interface, **CesiumJS** for the globe and **Vite** to build it — plus **Google Photorealistic 3D Tiles** for the planet and the **OpenAI Realtime API** for voice. Fast to read, fast to hack on.
+
+```
+src/
+├── main.js                 # Bootstrap: Google 3D tiles, layer registration
+├── ui/                     # Runtime UI — Vue views, Pinia stores, kit, controllers, styles
+├── hud.js                  # Intelligence HUD + AI scene summary
+├── keySetup.js             # Provider Settings — in-app provider keys (dev server only)
+├── mapStackController.js   # Basemap switching — Google 3D / Esri / OSM / ion stacks
+├── voice/                  # OpenAI Realtime session + 30 voice tools
+├── layers/                 # Layer components — weather, wind, cyclones, transit, ALPR, …
+├── data/                   # One module per layer + orchestration + context store
+│   ├── iconOrientation.js  # Horizon backdrop for labels (headings: screenRotation.js)
+│   └── local_data/         # Bundled datasets (per-folder provenance)
+└── scenes/                 # Cinematic scene director
+```
+
+See [`docs/CURRENT-STATE.md`](docs/CURRENT-STATE.md) for the authoritative runtime reference.
+
+---
+
+## 🔑 API Keys
+
+🟢 **No key** · 🟡 **Free key** · 🔴 **Metered**
+
+Use **Provider Settings** to add keys. The tables below explain what
+each provider enables; none is required to start. See the
+[setup instructions](#then-power-it-up--in-the-app-not-in-a-file) for storage
+and configuration details.
+
+No key needed for Wind, Rain radar, Satellite clouds, Lightning density,
+Cyclone advisories, Mapped ALPR Cameras, Transit, Directions, Delaware live
+video, the News layer's Conflicts section, and coordinate or bundled-place
+search. A layer row waiting on a key
+names it.
+
+### Choose the capabilities you want
+
+Nine keys. Six have a free tier. Of the three 🔴 ones, Google Maps and OpenAI are
+metered and Liveuamap is a paid subscription:
+
+|     | Key                | Why                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    | Get it                                                                                                                                                               |
+| --- | ------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 🟡  | **Cesium ion**     | 🗺️ Google Photorealistic 3D, world terrain, and additional ion-hosted imagery stacks. The free Community plan is for eligible individual, personal/non-commercial use and has quotas                                                                                                                                                                                                                                                                                                                                                   | [cesium.com/ion](https://cesium.com/ion) — use a public `assets:read` token and check current [pricing/eligibility](https://cesium.com/platform/cesium-ion/pricing/) |
+| 🔴  | **Google Maps**    | Direct Google Photorealistic 3D, Google place search and Street View ([Map Tiles API](https://developers.google.com/maps/documentation/tile); Street View also needs the Maps JavaScript API)                                                                                                                                                                                                                                                                                                                                          | [Google Cloud Console](https://console.cloud.google.com/) — URL-restrict it                                                                                          |
+| 🔴  | **OpenAI**         | 🎙️ Voice + AI HUD summary through an API key. Provider Settings also offers **USE CHATGPT OAUTH** for cloud voice without removing the API-key option                                                                                                                                                                                                                                                                                                                                                                                  | [platform.openai.com](https://platform.openai.com) — API-key usage is metered, see costs below                                                                       |
+| 🟡  | **AISStream**      | 🚢 Live global ships                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                   | [aisstream.io](https://aisstream.io) — free signup                                                                                                                   |
+| 🟡  | **NASA FIRMS**     | 🔥 Live active fires                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                   | [firms.modaps.eosdis.nasa.gov](https://firms.modaps.eosdis.nasa.gov/api/map_key/) — free                                                                             |
+| 🟡  | **TomTom**         | 🚦 Live flow speeds and congestion colors for the simulated traffic layer                                                                                                                                                                                                                                                                                                                                                                                                                                                              | [my.tomtom.com](https://my.tomtom.com/keys) — free tier available                                                                                                    |
+| 🟡  | **Mapillary**      | 📷 Street Level coverage and photos. A public client token by design (see SECURITY.md)                                                                                                                                                                                                                                                                                                                                                                                                                                                 | [mapillary.com/dashboard/developers](https://www.mapillary.com/dashboard/developers) — register an app, copy its Client Token                                        |
+| 🟡  | **World News API** | 📰 News layer, Local: the news of the country in view. The free plan allows 50 points a day; `WORLDNEWSAPI_DAILY_READS` (default 30) keeps Core inside it. Core keeps each country's news for up to 1 hour, and World News API's [terms](https://worldnewsapi.com/terms/) allow caching only with its prior written permission, which is yours to get. While Local lists its reports, the map's credit line shows a "World News API" link (the free plan requires a backlink), in addition to the link in the Data attribution popover | [worldnewsapi.com/console](https://worldnewsapi.com/console/) — free plan                                                                                            |
+| 🔴  | **Liveuamap**      | 📰 News layer, Conflicts: Liveuamap's mapped items beside GDELT's reports (🟢 Conflicts works without)                                                                                                                                                                                                                                                                                                                                                                                                                                 | [liveuamap.com/promo/api](https://liveuamap.com/promo/api) — paid API                                                                                                |
+
+### Cherry on top
+
+|     | Key                  | Why                                                                           | Get it                                                           |
+| --- | -------------------- | ----------------------------------------------------------------------------- | ---------------------------------------------------------------- |
+| 🟡  | **OpenSky**          | ✈️ More flight-polling credits (🟢 anonymous works without)                   | [opensky-network.org](https://opensky-network.org)               |
+| 🔴  | **Launch Library 2** | 🚀 Optional paid token for higher limits (🟢 no key needed for public access) | [thespacedevs.com/supportus](https://thespacedevs.com/supportus) |
+
+Add these if you need higher polling allowances.
+Leave `LL2_API_TOKEN` blank for standard public access. LL2 tokens are optional
+paid Patreon upgrades for higher limits; there is no free API-key signup.
+
+`npm run doctor` reports Node/npm readiness, the primary provider routes, and
+where each configured provider was found without printing credential values.
+On macOS its Keychain-aware result previews `./scripts/dev-fresh.sh`; plain
+`npm run dev` reads only explicit environment and Vite dotenv values. The
+OpenSky summary reports keyless anonymous access for explicit `anon` or an
+OAuth mode without a client pair, retains presence-only wording for a complete
+OAuth pair, and identifies selected Basic or auto mode without guessing which
+credentials runtime will accept. Basic and credentials-file modes remain
+advanced `dev-fresh.sh` configuration.
+
+<details>
+<summary>Advanced setup: environment variables and macOS Keychain</summary>
+
+For headless machines, coding agents, or scripted setups:
+
+```bash
+# Put keys in .env (see .env.example), or pass them as env vars:
+OPENAI_API_KEY="…" AISSTREAM_API_KEY="…" npm run dev -- --host localhost --port 4173
+
+# On macOS, store any of them in the Keychain and dev-fresh.sh pulls them in:
+security add-generic-password -U -s "google-maps-api" -a "api-key" -w
+security add-generic-password -U -s "openai-api"      -a "api-key" -w
+security add-generic-password -U -s "aisstream-api"   -a "api-key" -w
+security add-generic-password -U -s "firms-map"       -a "map-key" -w
+security add-generic-password -U -s "cesium-ion"      -a "token"   -w
+```
+
+OpenSky can run fully anonymous (`OPENSKY_AUTH_MODE=anon`), or import OAuth credentials with `./scripts/opensky-import-client.sh /path/to/credentials.json`.
+
+</details>
+
+<details>
+<summary>Live video cameras (HLS)</summary>
+
+**Live only.** The CCTV panel's `LIVE ONLY` switch is on by default: the
+camera list then holds only cameras whose real video is on air now
+(`/api/cctv/sources?live=1`), nothing shows a still (the viewer says
+`CONNECTING`, plays, or says `LIVE VIDEO UNAVAILABLE`; the map has no
+snapshot cards), and the camera wall plays video, at most two cameras per
+operator and eight in all. Switched off, every camera is back, stills
+included, and the wall is the still wall (`WORLD CAMERAS`). A listed stream
+does not count as live by itself: the server keeps an on-air census
+(`/api/cctv/onair`). It checks Caltrans's listed streams, the one operator
+whose listings are often off the air, with one small playlist request per
+camera about once an hour (up to every four hours for a stream that stays
+off), at most two at a time and 1.5 seconds apart (a first pass over about
+215 cameras takes six to eight minutes), never more than 300 requests in an
+hour, and only while a page has asked in the last five minutes; the page
+asks every four minutes while it shows cameras and is visible. When
+Caltrans's video host stops answering (six checks in a row without an
+answer) the census pauses for 20 minutes, then tries one camera, and
+doubles the pause up to six hours while the host stays silent (a
+`Retry-After` is honoured); `/api/cctv/status` shows the pause. A verdict is served only while it is fresh (its
+recheck not more than ten minutes overdue); an older one only orders the
+next checks, so a start after a pause checks again; the list answers after
+at most 2 seconds (`CCTV_ONAIR_WAIT_MS`) with the cameras known to be on
+air, and the page asks again soon (4, 10, 25 s, then every minute) until
+the check is through. For every operator the census
+also takes what the relay learns from real sessions. The verdicts are saved
+in the camera cache. `CCTV_ONAIR_CENSUS=0` switches the census off; every
+video camera then counts as live.
+
+**The camera theater.** The button at the top corner of the CCTV panel's
+picture, a double click on the picture, or the same button on any tile of
+the camera wall shows the camera large: as big as the window allows, in the
+camera's own proportions. It is the panel's own picture moved into the large
+view, not a second stream: no operator is asked for anything, the video
+neither restarts nor blinks, the canvas is drawn at the size it is shown (up
+to the source's own width), and the badge and note say what the panel says
+(`LIVE VIDEO` and "shown n s behind", or `SNAPSHOT` with its age). `PREV`
+and `NEXT` work as in the panel; the wheel, a pinch, `+` and `-` zoom up to
+5x at the pointer, a drag pans, a double click switches between 1x and 2.5x,
+`0` resets; `F` or `FULL SCREEN` uses the browser's full screen; `Esc`, the
+backdrop or `CLOSE` closes it (a first `Esc` leaves full screen). While it is
+open, keys and the wheel stay in it and the motion sounds are quiet.
+`CCTV_THEATER_ENABLED` in `src/ui/cctvTheater.js` switches it off.
+
+CCTV sources with `"feedType": "hls"` and a registered HTTP(S) `.m3u8`
+URL play through a lazily loaded hls.js decoder shared by the monitor plane
+and panel. DelDOT uses its official HTTPS HLS catalog links. Disable that
+pack with `CCTV_DELDOT_ENABLED=0`. Caltrans cameras whose catalog entry lists
+a stream on `wzmedia.dot.ca.gov` play it the same way, with the still shown
+first because about half of those streams are off the air at any time;
+`CCTV_CALTRANS_VIDEO=0` brings their stills back.
+
+The server allows six concurrent sessions (`CCTV_HLS_SESSIONS`, 1 to 6), at
+most two per operator; a full relay answers 503 with `X-CCTV-Video: busy`. Each
+retains at most 6 segments
+and 24 MiB in memory; individual downloads are capped at 8 MiB with a ten
+second deadline. There are no segment files or ffmpeg processes. Redirects,
+off-origin references, encrypted playlists and non-MPEG-TS segments are refused.
+Each decoder has its own client lease (at most eight per session), including
+native HLS. Closing it releases only that lease; abandoned leases expire after
+15 seconds without access, or after the longest segment of the stream plus 10
+seconds when that is longer (at most 70 seconds), because the player asks again
+only one segment later. The last release stops upstream work. A session that
+starts again for the same camera (after the last release, after three failed
+reads from the agency, which the server logs in one `[CCTV]` line, or after the
+camera's address changed) continues the old session's segment numbering, so a
+player that is still watching carries on instead of freezing. Failed live video
+uses the existing still/Street View/synthetic fallback, which is not live video.
+RTMP-only sources are not supported by this integration.
+
+The first playlist is served as soon as the stream can play: once two segments
+are held, or once everything a starting stream lists is held. A DelDOT stream
+that nobody was watching first lists a single segment of up to about 20 seconds;
+the server answers with that segment instead of waiting for a second one. After
+such a start the picture can stand still at the end of that segment until the
+agency lists the next one (up to about 25 seconds measured). A stream with
+nothing playable after 12 seconds answers 503, and the player tries again within
+its 30-second start limit.
+
+A starting session takes the newest listed segments that cover 30 seconds, at
+most six. Every served segment carries a time (`#EXT-X-PROGRAM-DATE-TIME`): the
+agency's own when it is plausible, otherwise the moment the segment arrived
+minus its length. The panel's "shown n s behind" comes from it and is a lower
+bound. A camera whose playlist answers 404 or 410 twice is marked off the air
+for 90 seconds, doubling to 30 minutes while it stays that way (three other
+failures in a row: 60 seconds, doubling to 10 minutes). While a camera is
+marked, the media route answers 503 with `X-CCTV-Video: unavailable` at once
+and the page shows its still. When every session is busy, the big viewer may
+take the session of the tile that was used least recently.
+
+</details>
+
+### 💸 What it actually costs
+
+Honest numbers, roughly, as of mid-2026 — always check the provider pricing pages:
+
+|                          | Cost reality                                                                                                                                                                                                                                                                         |
+| ------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| **🟢 Most layers**       | **$0, no signup.** OpenSky anon, USGS, CelesTrak, adsb.lol, city CCTV, Radio Browser, GBFS, Launch Library 2, transit feeds, OSRM routing, NOAA and ECMWF weather, OpenStreetMap ALPR mapping, GDELT news events, bundled datasets.                                                  |
+| **🟡 The free-key tier** | **$0 with a signup.** AISStream, FIRMS, TomTom, OpenSky, World News API, plus Cesium ion for eligible personal/non-commercial use. Provider quotas and eligibility still apply.                                                                                                      |
+| **🗺️ Google 3D tiles**   | **Free through an eligible Cesium ion Community account within its quota; metered through a direct Google key.** Use the direct route for Google place search or commercial deployment, verify current provider terms, and set budget alerts where billing is enabled.               |
+| **🔴 OpenAI voice**      | API-key sessions keep the live spend readout, STD/MINI model toggle, $2 warning, and **$5 hard cap**. ChatGPT OAuth is an explicit choice in Provider Settings. Its usage is tracked without an API-dollar estimate or spend cap. The voice context window stays deliberately short. |
+
+Google's direct 3D route is surprisingly generous: the first 1,000 Photorealistic
+3D Tiles sessions each month are currently free, and one root request supports
+roughly three hours of rendering. A solo user exploring sparingly can
+realistically stay inside the free usage cap. Billing must still be enabled, so
+restrict the key and set a quota or budget alert. Check Google's
+[current pricing](https://developers.google.com/maps/billing-and-pricing/pricing)
+before relying on these figures.
+
+### 🧗 The floor is low on purpose
+
+Everything above is the deliberately cheap baseline — enough to get a real taste of geospatial intelligence, GEOINT, and OSINT without ever talking to a sales team. You'll also notice the ceiling: terrestrial AIS goes quiet mid-ocean and satellite AIS costs real money; premium imagery, SAR, and the deeper commercial feeds live behind enterprise contracts. That's not a limit of the architecture — every layer here is a pattern you can point at your own data sources. This repo hands you the foundation; what you fuse into it is up to you.
+
+### 🔒 Sharing an instance
+
+By default nobody else can reach your server — it binds to localhost. To share on your LAN, opt in explicitly (`npm run dev -- --host 0.0.0.0 --port 4173`, or `HOST=0.0.0.0 ./scripts/dev-fresh.sh` on macOS/Linux). IP addresses work as they are; if you use a LAN hostname, add it with `GEV_ALLOWED_HOSTS=globe.lan`, since binding to `0.0.0.0` does not trust arbitrary Host headers. But know that ⚠️ **a LAN-visible server brokers your configured API keys to anyone who can reach it.** Per-IP throttles on the cost-bearing endpoints are on by default (`GEV_RATELIMIT_OPENAI_PER_MIN`, `GEV_RATELIMIT_GOOGLE_PER_MIN` — see `.env.example` to tune them), but before anything else, **configure provider quotas, usage limits, and billing alerts**: app-level throttles are not billing caps, and a budget alert alone does not stop spending. Full threat model in [SECURITY.md](SECURITY.md).
+
+Provider Settings is disabled when the server is shared, so remote users cannot
+access the key-entry panel.
+
+**The Pinokio launcher in `pinokio/` keeps LAN and Cloudflare sharing disabled.** Use
+a separately reviewed authentication proxy if remote access is required.
+[SECURITY.md](SECURITY.md) explains the restrictions and threat model.
+
+---
+
+## 📋 Responsible & Open
+
+Mixantir runs on **public data, clear sources, and local-first execution.** No secrets, no private datasets, no mystery scraping — anything involving a private key is brokered server-side. It has the visual grammar of a classified ops room, built entirely from open signals and inspectable code.
+
+**The line.** This project models **events, assets, infrastructure, and systems** — aircraft, vessels, satellites, fires, cameras, cities. It does not build features for named-person search, face recognition, or tracking individuals, and pull requests that cross that line won't be merged. People are not a query type here.
+
+**Come build it.** Mixantir is a canvas: the layers here are the signals one person could find and fuse. Add a city pack, a data source, a style, a voice tool.
+
+**Status:** An evolving open-source client for exploration and learning — a fast, hackable foundation, not a hardened production service. Released under the **[MIT License](LICENSE)**. Bundled and live datasets carry their own terms — see **[DATA_SOURCES.md](DATA_SOURCES.md)**. Security model: **[SECURITY.md](SECURITY.md)**. Want to contribute? **[CONTRIBUTING.md](CONTRIBUTING.md)**.
+
+> [!IMPORTANT]
+> Mixantir is an exploratory visualization of public and third-party data.
+> Data may be delayed, incomplete, modeled, inferred, or wrong. Do not use it
+> for flight or maritime navigation, emergency response, medical or health
+> decisions, investment decisions, or other safety-critical or operational
+> purposes. Verify important information with authoritative sources.
+
+---
+
+## 🙏 Credits
+
+Mixantir is built on [God's Eye View](https://github.com/bilawalsidhu/gods-eye-view) by Bilawal Sidhu and its contributors, used under the MIT licence. Their copyright notice is in [LICENSE](LICENSE), and it stays there. The third-party parts, among them three.js and the fonts that Jarvis's orb uses, are named in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md); every data source and its terms are in [DATA_SOURCES.md](DATA_SOURCES.md).
+
+---
+
+<div align="center">
+
+**🌐 Mixantir. No place left behind.**
+
+</div>

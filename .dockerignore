@@ -1,0 +1,37 @@
+# Keep keys and local state out of the build context: compose bind-mounts the
+# checkout at run time, so the image never needs them.
+.git
+node_modules
+dist
+.env
+.env.*
+!.env.example
+**/ENVIRONMENT
+pinokio/ENVIRONMENT
+pinokio/.installed
+.gev-cache
+.gev-logs
+qa-artifacts
+qa-shots
+screenshots
+output
+3d-models
+.gstack
+*.log
+.DS_Store
+# AppleDouble sidecars from a macOS `tar` copy; `npm test` would otherwise
+# collect `._*.test.mjs` as test files.
+._*
+# The opening's media (a song, a large video) and any originals kept beside
+# the checkout stay out of images; the opening works without them. A pattern
+# without **/ matches only at the top of the build folder, so the media
+# are named wherever a copy lies (the Mac app's build keeps its own), and
+# the Mac app's build output and its modules stay out whole.
+VIDS
+public/intro/media/*.mp4
+public/intro/media/*.mp3
+**/intro/media/*.mp4
+**/intro/media/*.mp3
+desktop/generated
+desktop/release
+desktop/node_modules
